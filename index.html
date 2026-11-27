@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harvest Haven Store </title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #333;
+      padding: 10px 20px;
+      color: white;
+    }
+
+    /* Left side - logo + hamburger */
+    .left-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .hamburger {
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ff9800;
+    }
+
+    /* Search bar */
+    .search-container {
+      flex: 1;
+      display: flex;
+      margin: 0 20px;
+    }
+
+    .search-container input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 4px 0 0 4px;
+      border: none;
+      font-size: 16px;
+    }
+
+    .search-container button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 0 4px 4px 0;
+      background-color: #ff9800;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .search-container button:hover {
+      background-color: #e68900;
+    }
+
+    /* Right items */
+    .right-items {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .location {
+      cursor: pointer;
+    }
+
+    .login-btn {
+      background-color: #ff9800;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .login-btn:hover {
+      background-color: #e68900;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -260px;
+      width: 250px;
+      height: 100%;
+      background: #222;
+      padding-top: 60px;
+      transition: 0.3s;
+      z-index: 1000;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .sidebar a:hover {
+      background: #575757;
+    }
+
+    .sidebar.active {
+      left: 0;
+    }
+
+    /* Close button inside sidebar */
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+    }
+    .page{
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .page image{
+
+    
+      display: flex;
+      width: 1000px;
+      height: 400px;
+      object-fit: cover;
+    }
+    
+    h1{
+    position: absolute;
+    top: 3rem;
+
+    font-size: 10rem;
+    letter-spacing: 4px;
+    color: red;
+    text-shadow: 0 0 10px rgb(0,0,0,0.3)
+    
+
+}
+
+.secheading{
+    font-size: 5rem;
+    padding:0 10rem ;
+}
+
+section{
+    background-color: rgb(45, 45, 45);
+    color: white;
+    padding: srum 0;
+}
+
+.text{
+  
+    font-size: 1.5rem;
+    padding:0 10rem;
+    margin: 0;
+}
+
+.bg{
+    position: relative;
+    width: 100%;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    height: 400px;
+}
+
+.desc{
+    position: absolute;
+    background-color: white;
+    padding: 0.5rem 2.5rem;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateX(-50%);
+    color: black;
+    font-size: 3.5rem;
+    font-weight: 600;
+}
+.bg1{
+    background-image: url(dlvr.jpg) ;
+}
+
+.bg2{
+    background-image: url(ea.jpg);
+}
+
+.bg3{
+    background-image: url(jui.jpg);
+}
+    
+  .footer {
+      background: #222;
+      color: #fff;
+      padding: 40px 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .footer h3 {
+      margin-bottom: 15px;
+      font-size: 18px;
+      border-bottom: 2px solid #ffcc00;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+    .footer ul {
+      list-style: none;
+      padding: 0;
+    }
+    .footer ul li {
+      margin-bottom: 10px;
+    }
+    .footer ul li a {
+      color: #bbb;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .footer ul li a:hover {
+      color: #ffcc00;
+    }
+    .footer-bottom {
+      text-align: center;
+      padding: 15px;
+      background: #111;
+      color: #aaa;
+    }
+    
+
+    @keyframes slide {
+      0% { transform: translateX(0); }
+      20% { transform: translateX(0); }
+
+      25% { transform: translateX(-600px); }
+      45% { transform: translateX(-600px); }
+
+      50% { transform: translateX(-1200px); }
+      70% { transform: translateX(-1200px); }
+
+      75% { transform: translateX(-1800px); }
+      95% { transform: translateX(-1800px); }
+
+      100% { transform: translateX(0); }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    
+    <div class="left-section">
+      <span class="hamburger" onclick="toggleSidebar()">☰</span>
+      <div class="logo">Harvest Haven </div>
+    </div>
+
+    
+    <div class="search-container">
+      <input type="text" placeholder="Search for products...">
+      <button>Search</button>
+    </div>
+
+    <div class="right-items">
+      <div class="location" onclick="getLocation()">📍 Location</div>
+      <button class="login-btn"><a href="login.html">Login</a></button>
+    </div>
+  </div>
+  <div class="page"><img src="drink.jpg" alt="drink"></div>
+  
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <a href="index.html">Home</a>
+    <span class="close-btn" onclick="toggleSidebar()">❌</span>
+    <a href="Fruits and vegetables.html">Fruits and Vegetables</a>
+    <a href="commudites.html">Cooking Essential</a>
+    <a href="bath.html">Bath and Soap</a>
+    <a href="house.html">House Cleaning</a>
+    <a href="dairy.html">Dairy</a>
+  </div>
+  <section>
+            <h2 class="secheading">Grocery Time!</h2>
+       
+        <p class="text">
+            With just a few clicks, you get home delivery of the freshest grocery in Lahore, Islamabad, Karachi, Faisalabad and Multan. Be it edible grocery like farm fresh fruits and vegetables, or specialized meat cuts of chicken, mutton or beef; frozen snacks such as nuggets, burger patties or samosas; or dairy products such as packaged milk, cheese and eggs.
+            <br> <br>
+             Your complete grocery list is all covered under one window, that too on best prices. There’s also wide range of products available to cater to your dietary, personal and household needs.
+
+        </p>
+        <div class="bg bg1">
+            <h2 class="desc">Fresh Fruits</h2>
+             </div>
+            <p class="text">
+            Get wide variety of seasonal fresh fruits and vegetables at best prices compared with market. Rest assured that all the natural products are kept in temperature-controlled areas to preserve freshness till the time they are delivered to your doorstep.
+            <br> <br>
+            Prices of chicken meat, mutton and beef at Metro Online are updated regularly keeping in view the daily market rates as well as the sophisticated and hygienic processing standards maintained at Metro. Freshness is guaranteed through out our value chain and quality checks are performed at each step so that you get premium cuts of meat delivered.
+            </p>
+            
+          <div class="bg bg2">
+            <h2 class="desc">Easy to Delivere</h2>
+             </div>
+            <p class="text">
+             For daily intake or to make scrumptious meals, shakes, smoothies and desserts; choose from Milkpak, Olpers, Nurpur, Dairy Omung and many more. We got you covered with mozzarella, cheddar bar and sliced cheese at best prices to be used to make home-made pizzas, pastas and burgers.
+            <br> <br>
+            Detergents such as Surf Excel and Ariel respectively from Unilever, Procter and Gamble (P&G) and more brands on varying sizes catering to individual needs and budgets available at your fingertips. Variety of products suitable for automatic washing machines be it top load, front load or bucket washing. Moreover, keep your house clean and tidy with wide range of household cleaning solutions including Dettol antiseptic solutions and toilet cleaners.
+            </p>
+            
+            <!-- Footer Start -->
+  <footer>
+    <div class="footer">
+      <div>
+        <h3>My Account</h3>
+        <ul>
+          <li><a href="#">Login</a></li>
+          <li><a href="#">Sign Up</a></li>
+          <li><a href="#">Orders</a></li>
+          <li><a href="#">Wishlist</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Customer Service</h3>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Shop</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Follow Us</h3>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Quick Pick Mart | All Rights Reserved
+    </div>
+  </footer>
+  <!-- Footer End -->
+
+         </section>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+
+    // Location fetch
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition);
+      } else {
+        alert("Geolocation is not supported by this browser.");
+      }
+    }
+
+    function showPosition(position) {
+      alert("Latitude: " + position.coords.latitude + 
+            "\nLongitude: " + position.coords.longitude);
+    }
+  </script>
+
+</body>
+</html>
