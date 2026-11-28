@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login / Signup</title>
+  <style>
+    :root{--bg:#f5f7fb;--card:#fff;--accent:#2563eb;--danger:#ef4444}
+    *{box-sizing:border-box;font-family:system-ui,Segoe UI,Roboto,sans-serif}
+    body{margin:0;padding:40px;background:linear-gradient(180deg,var(--bg),#e9eef8);display:flex;align-items:center;justify-content:center;min-height:100vh}
+    .card{width:360px;background:var(--card);border-radius:12px;padding:22px;box-shadow:0 6px 20px rgba(15,23,42,0.08)}
+    h2{margin:0 0 12px 0;text-align:center}
+    .tabs{display:flex;gap:6px;margin-bottom:16px}
+    .tab{flex:1;padding:8px 10px;text-align:center;border-radius:8px;cursor:pointer;border:1px solid rgba(0,0,0,0.06)}
+    .tab.active{background:linear-gradient(90deg,var(--accent),#4f46e5);color:white;border:none}
+    form{display:none;gap:10px}
+    form.active{display:block}
+    label{display:block;font-size:13px;margin-bottom:6px}
+    input{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);margin-bottom:10px}
+    button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--accent);color:white;font-weight:600;cursor:pointer}
+    .footer{margin-top:8px;text-align:center;font-size:13px;color:#6b7280}
+    .message{padding:10px;border-radius:8px;margin-bottom:8px;font-size:14px}
+    .success{background:#ecfeff;color:#065f46;border:1px solid #a7f3d0}
+    .error{background:#fff5f5;color:#81191b;border:1px solid #fecaca}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Login / Signup</h2>
+
+    <div class="tabs">
+      <div id="tab-signin" class="tab active">Sign In</div>
+      <div id="tab-signup" class="tab">Sign Up</div>
+    </div>
+
+    <div id="msg"></div>
+
+    <!-- Sign In -->
+    <form id="form-signin" class="active" autocomplete="off">
+      <label for="signin-mobile">Mobile Number</label>
+      <input id="signin-mobile" type="text" placeholder="03XXXXXXXXX" required />
+
+      <label for="signin-password">Password</label>
+      <input id="signin-password" type="password" placeholder="Password" required />
+
+      <button type="submit">Sign in</button>
+      <div class="footer">Don’t have an account? Please Sign Up.</div>
+    </form>
+
+    <!-- Sign Up -->
+    <form id="form-signup" autocomplete="off">
+      <label for="signup-mobile">Mobile Number (Required)</label>
+      <input id="signup-mobile" type="text" placeholder="03XXXXXXXXX" required />
+
+      <label for="signup-email">Email (Required)</label>
+      <input id="signup-email" type="email" placeholder="example@mail.com" required />
+
+      <label for="signup-password">Password (Required)</label>
+      <input id="signup-password" type="password" placeholder="Password" required />
+
+      <button type="submit">Sign Up</button>
+      <div class="footer">Both email and mobile must be unique.</div>
+    </form>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'accounts_storage_v1';
+
+    function getAccounts(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      }catch(e){return []}
+    }
+    function saveAccounts(arr){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+    }
+
+    const tabSignIn = document.getElementById('tab-signin');
+    const tabSignUp = document.getElementById('tab-signup');
+    const formSignIn = document.getElementById('form-signin');
+    const formSignUp = document.getElementById('form-signup');
+    const msgBox = document.getElementById('msg');
+
+    function showMessage(text,type='success'){
+      msgBox.innerHTML = `<div class="message ${type==='error'?'error':'success'}">${text}</div>`;
+      setTimeout(()=>{ msgBox.innerHTML = '' }, 6000);
+    }
+
+    function switchTab(mode){
+      if(mode==='signin'){
+        tabSignIn.classList.add('active');
+        tabSignUp.classList.remove('active');
+        formSignIn.classList.add('active');
+        formSignUp.classList.remove('active');
+      } else {
+        tabSignUp.classList.add('active');
+        tabSignIn.classList.remove('active');
+        formSignUp.classList.add('active');
+        formSignIn.classList.remove('active');
+      }
+    }
+
+    tabSignIn.addEventListener('click', ()=>switchTab('signin'));
+    tabSignUp.addEventListener('click', ()=>switchTab('signup'));
+
+    function cleanMobile(m){ return m.replace(/[^0-9]/g,''); }
+    function validMobile(m){ const n=cleanMobile(m); return n.length>=10 && n.length<=12; }
+
+    formSignUp.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const rawMobile = document.getElementById('signup-mobile').value.trim();
+      const email = document.getElementById('signup-email').value.trim().toLowerCase();
+      const password = document.getElementById('signup-password').value;
+
+      const mobile = cleanMobile(rawMobile);
+      if(!validMobile(mobile)){
+        showMessage('Invalid mobile number.', 'error'); return;
+      }
+      if(!email || !password){ showMessage('Please fill all required fields.','error'); return; }
+
+      const accounts = getAccounts();
+      const exists = accounts.find(a => a.email === email || a.mobile === mobile);
+      if(exists){
+        showMessage('You already have an account. Please sign in.', 'error');
+        return;
+      }
+
+      accounts.push({ mobile, email, password });
+      saveAccounts(accounts);
+      showMessage('Account created successfully! Please sign in.');
+      formSignUp.reset();
+      switchTab('signin');
+    });
+
+    formSignIn.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const rawMobile = document.getElementById('signin-mobile').value.trim();
+      const password = document.getElementById('signin-password').value;
+      const mobile = cleanMobile(rawMobile);
+
+      if(!validMobile(mobile)){
+        showMessage('Invalid mobile number.', 'error'); return;
+      }
+      const accounts = getAccounts();
+      const user = accounts.find(a => a.mobile === mobile);
+      if(!user){ showMessage('Account not found. Please sign up first.', 'error'); return; }
+      if(user.password !== password){ showMessage('Incorrect password.', 'error'); return; }
+
+      showMessage('Welcome! You have successfully logged in.');
+      formSignIn.reset();
+      localStorage.setItem('logged_in_user', JSON.stringify({ mobile: user.mobile, email: user.email, at: Date.now() }));
+    });
+  </script>
+</body>
+</html>

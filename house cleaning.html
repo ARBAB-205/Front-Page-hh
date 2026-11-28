@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Grid Layout</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 75px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .main-img {
+      width: 300px;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .sub-images {
+      display: grid;
+      grid-template-columns: repeat(3, 230px);
+      grid-template-rows: repeat(2, 180px);
+      gap: 25px;
+    }
+
+    .sub-images img {
+      width: 230px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: transform 0.3s;
+    }
+
+    .sub-images img:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h2>4 Column Image Layout</h2>
+
+  <div class="container">
+    <!-- Row 1 -->
+    <div class="row">
+      <img src="tissue.jpg" class="main-img" alt="Main 1">
+      <img class="sub-images">
+      <img src="" alt=""><p></p></img>
+      <img src="" alt=""><p></p></img>
+      <img src="" alt=""><p></p></img>
+      <img src="" alt=""><p></p></img>
+      <img src="" alt=""><p></p></img>
+      <img src="" alt=""><p></p></img>
+        
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row">
+      <img src="https://via.placeholder.com/180x250?text=Main+2" class="main-img" alt="Main 2">
+      <div class="sub-images">
+        <img src="https://via.placeholder.com/120?text=2-1">
+        <img src="https://via.placeholder.com/120?text=2-2">
+        <img src="https://via.placeholder.com/120?text=2-3">
+        <img src="https://via.placeholder.com/120?text=2-4">
+        <img src="https://via.placeholder.com/120?text=2-5">
+        <img src="https://via.placeholder.com/120?text=2-6">
+      </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+      <img src="https://via.placeholder.com/180x250?text=Main+3" class="main-img" alt="Main 3">
+      <div class="sub-images">
+        <img src="https://via.placeholder.com/120?text=3-1">
+        <img src="https://via.placeholder.com/120?text=3-2">
+        <img src="https://via.placeholder.com/120?text=3-3">
+        <img src="https://via.placeholder.com/120?text=3-4">
+        <img src="https://via.placeholder.com/120?text=3-5">
+        <img src="https://via.placeholder.com/120?text=3-6">
+      </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row">
+      <img src="https://via.placeholder.com/180x250?text=Main+4" class="main-img" alt="Main 4">
+      <div class="sub-images">
+        <img src="https://via.placeholder.com/120?text=4-1">
+        <img src="https://via.placeholder.com/120?text=4-2">
+        <img src="https://via.placeholder.com/120?text=4-3">
+        <img src="https://via.placeholder.com/120?text=4-4">
+        <img src="https://via.placeholder.com/120?text=4-5">
+        <img src="https://via.placeholder.com/120?text=4-6">
+      </div>
+    </div>
+  </div>
+</body>
+</html>

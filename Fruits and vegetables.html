@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Grid</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+
+    
+
+    /* Navbar container */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #333;
+      padding: 10px 20px;
+      color: white;
+    }
+
+    /* Left side - Hamburger */
+    .hamburger {
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* Search bar */
+    .search-container {
+      flex: 1;
+      margin: 0 20px;
+    }
+
+    .search-container input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 4px;
+      border: none;
+      font-size: 16px;
+    }
+
+    /* Location */
+    .location {
+      margin-right: 20px;
+      cursor: pointer;
+    }
+
+    /* Login button */
+    .login-btn {
+      background-color: #ff9800;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .login-btn:hover {
+      background-color: #e68900;
+    }
+
+    /* Sidebar menu */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -250px;
+      width: 250px;
+      height: 100%;
+      background: #222;
+      padding-top: 60px;
+      transition: 0.3s;
+      z-index: 1000;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .sidebar a:hover {
+      background: #575757;
+    }
+
+    .sidebar.active {
+      left: 0;
+    }
+
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ff9800;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+    }
+
+   
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      background: #bbb;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .dot.active {
+      background: #fff;
+    }
+  
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .row {
+      display: flex;
+      align-items: flex-start;
+      gap: 75px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .cleaning{
+        display: flex;
+        width: 1200px;
+        height: 300px;
+    }
+
+    .main-img {
+      width: 300px;
+      height: 550px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .sub-images {
+      display: grid;
+      grid-template-columns: repeat(3, 230px);
+      grid-template-rows: repeat(2, auto);
+      gap: 25px;
+    }
+
+    .product-card {
+      text-align: center;
+    }
+
+    .product-card img {
+      width: 230px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: transform 0.3s;
+    }
+
+    .product-card img:hover {
+      transform: scale(1.05);
+    }
+
+    .product-card p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+   <!-- Navbar -->
+  <div class="navbar">
+    <span class="hamburger" onclick="toggleSidebar()">☰</span>
+    <div class="logo">Harvest Haven</div>
+    <div class="search-container">
+      <input type="text" placeholder="Search for products...">
+    </div>
+
+    <div class="location" onclick="getLocation()">📍 Location</div>
+    
+    <button class="login-btn">Login</button>
+  </div>
+  
+
+    
+
+  <!-- Sidebar Menu -->
+  <div class="sidebar" id="sidebar">
+    <a href="index.html">Home</a>
+     <span class="close-btn" onclick="toggleSidebar()">❌</span>
+    <a href="Fruits and vegetables.html">Fruits and Vegetables</a>
+    <a href="commudites.html">Cooking Essential</a>
+    <a href="bath.html">Bath and Soap</a>
+    <a href="house.html">House Cleaning</a>
+    <a href="dairy.html">Dairy</a>
+  </div>
+
+  
+    <div class="house"><img src="fruit.jpg" alt="House Cleaning" class="cleaning"></div>
+  <h2>Product Categories</h2>
+
+  <div class="container">
+    <!-- Row 1 -->
+    <div class="row">
+      <img src="vegetable,jpg.webp" class="main-img" alt="Main 1">
+      <div class="sub-images">
+        <div class="product-card">
+          <img src="Tomatoes 1kg.jpg">
+          <p>Tomatoes 1kg Rs.180</p>
+          <button>Add to cart</button>
+        </div>
+        <div class="product-card">
+          <img src="potato A Quality 1kg.jpg">
+          <p>Potato 1kg Rs.100</p>
+        </div>
+        <div class="product-card">
+          <img src="Garlic dessi 1kg.jpg">
+          <p>Garlic Dessi 1kg Rs.450</p>
+        </div>
+        <div class="product-card">
+          <img src="onions 1kg.jpg">
+          <p>Onion 1kg Rs.80</p>
+        </div>
+        <div class="product-card">
+          <img src="Ginger 1kg.jpg">
+          <p>Ginger 1kg Rs.600</p>
+        </div>
+        <div class="product-card">
+          <img src="Green Lettuce Salad patta per 250gm.jpg">
+          <p>Green Lettuce salad patta per 250gm Rs.150</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row">
+      <img src="vegetable,jpg.webp" class="main-img" alt="Main 2">
+      <div class="sub-images">
+        <div class="product-card">
+          <img src="Green capsicum 1kg.jpg">
+          <p>Harpic Green Capsicum 1kg Rs.199</p>
+        </div>
+        <div class="product-card">
+          <img src="round aubergines (Baingan) 1kg.jpg">
+          <p>Round Aubergines(beingan) 1kg Rs.280</p>
+        </div>
+        <div class="product-card">
+          <img src="Okra (Bhindhi) 1kg.jpg">
+          <p>Okra (Bhindhi) 1kg Rs.360</p>
+        </div>
+        <div class="product-card">
+          <img src="cucumber 1kg.jpg">
+          <p>Cucumber 1kg Rs.80</p>
+        </div>
+        <div class="product-card">
+          <img src="peas 1kg.jpg">
+          <p>Peas 1kg Rs.280</p>
+        </div>
+        <div class="product-card">
+          <img src="cauliflower 1kg.jpg">
+          <p>Cauliflower 1kg Rs.140</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+      <img src="fresh fruits.jpg" class="main-img" alt="Main 3">
+      <div class="sub-images">
+        <div class="product-card">
+          <img src="Apple.jpg">
+          <p>Apple 1kg Rs.350</p>
+        </div>
+        <div class="product-card">
+          <img src="banana.jpg">
+          <p>Banana 1 Dozen Rs.150</p>
+        </div>
+        <div class="product-card">
+          <img src="mitha 1kg.jpg">
+          <p>Mitha 1kg Rs.200</p>
+        </div>
+        <div class="product-card">
+          <img src="peach.jpg">
+          <p>Peach 1kg Rs.300</p>
+        </div>
+        <div class="product-card">
+          <img src="Mango chunsa.jpg">
+          <p>Mango Chunsa 1kg Rs.250</p>
+        </div>
+        <div class="product-card">
+          <img src="Sundar Khani Grapes 1kg.jpg">
+          <p>Grapes 1kg Rs.400</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row">
+      <img src="dry fruits.jpg" class="main-img" alt="Main 4">
+      <div class="sub-images">
+        <div class="product-card">
+          <img src="zahidi dates 1kg.jpg">
+          <p>Zahidi dates 1kg Rs.800</p>
+        </div>
+        <div class="product-card">
+          <img src="Almonds American 1kg.jpg">
+          <p>Almond American Rs.3200 </p>
+        </div>
+        <div class="product-card">
+          <img src="Apricote 1kg.jpg">
+          <p>Appricote 1kg Rs.1800</p>
+        </div>
+        <div class="product-card">
+          <img src="Pistachios 1kg.jpg">
+          <p>Pistachios 1kg Rs.5500</p>
+        </div>
+        <div class="product-card">
+          <img src="Cashew nuts 1kg.jpg">
+          <p>Cashew nuts 1kg Rs.8000</p>
+        </div>
+        <div class="product-card">
+          <img src="walnet 1kg.jpg">
+          <p>Walnet 1kg Rs.1500</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+
+    // Location fetch
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition);
+      } else {
+        alert("Geolocation is not supported by this browser.");
+      }
+    }
+
+    function showPosition(position) {
+      alert("Latitude: " + position.coords.latitude + 
+            "\nLongitude: " + position.coords.longitude);
+    }
+
+    let index = 0;
+    const slides = document.getElementById("slides");
+    const dots = document.querySelectorAll(".dot");
+    const totalSlides = dots.length;
+
+    function showSlide(i) {
+      index = i;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach(dot => dot.classList.remove("active"));
+      dots[index].classList.add("active");
+    }
+
+    function nextSlide() {
+      index = (index + 1) % totalSlides;
+      showSlide(index);
+    }
+
+    // Auto slide every 4s
+    setInterval(nextSlide, 4000);
+
+    function currentSlide(i) {
+      showSlide(i);
+    }
+  </script>
+</body>
+</html>

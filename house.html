@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Grid</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+
+    
+
+    /* Navbar container */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #333;
+      padding: 10px 20px;
+      color: white;
+    }
+
+    /* Left side - Hamburger */
+    .hamburger {
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* Search bar */
+    .search-container {
+      flex: 1;
+      margin: 0 20px;
+    }
+
+    .search-container input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 4px;
+      border: none;
+      font-size: 16px;
+    }
+
+    /* Location */
+    .location {
+      margin-right: 20px;
+      cursor: pointer;
+    }
+
+    /* Login button */
+    .login-btn {
+      background-color: #ff9800;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .login-btn:hover {
+      background-color: #e68900;
+    }
+
+    /* Sidebar menu */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -250px;
+      width: 250px;
+      height: 100%;
+      background: #222;
+      padding-top: 60px;
+      transition: 0.3s;
+      z-index: 1000;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .sidebar a:hover {
+      background: #575757;
+    }
+
+    .sidebar.active {
+      left: 0;
+    }
+
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ff9800;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+    }
+
+   
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      background: #bbb;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .dot.active {
+      background: #fff;
+    }
+  
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .row {
+      display: flex;
+      align-items: flex-start;
+      gap: 75px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .cleaning{
+        display: flex;
+        width: 1200px;
+        height: 300px;
+    }
+
+    .main-img {
+      width: 300px;
+      height: 550px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .sub-images {
+      display: grid;
+      grid-template-columns: repeat(3, 230px);
+      grid-template-rows: repeat(2, auto);
+      gap: 25px;
+    }
+
+    .product-card {
+      text-align: center;
+    }
+
+    .product-card img {
+      width: 230px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: transform 0.3s;
+    }
+
+    .product-card img:hover {
+      transform: scale(1.05);
+    }
+
+    .product-card p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+    <!-- Navbar -->
+  <div class="navbar">
+    <span class="hamburger" onclick="toggleSidebar()">☰</span>
+    <div class="logo">Harvest Haven</div>
+    <div class="search-container">
+      <input type="text" placeholder="Search for products...">
+    </div>
+
+    <div class="location" onclick="getLocation()">📍 Location</div>
+    
+    <button class="login-btn">Login</button>
+  </div>
+  
+
+    
+
+  <!-- Sidebar Menu -->
+  <div class="sidebar" id="sidebar">
+    <a href="index.html">Home</a>
+     <span class="close-btn" onclick="toggleSidebar()">❌</span>
+    <a href="Fruits and vegetables.html">Fruits and Vegetables</a>
+    <a href="commudites.html">Cooking Essential</a>
+    <a href="bath.html">Bath and Soap</a>
+    <a href="house.html">House Cleaning</a>
+    <a href="dairy.html">Dairy</a>
+  </div>
+    <div class="house"><img src="house cleaning.jpg" alt="House Cleaning" class="cleaning"></div>
+  <h2>Product Categories</h2>
+
+  <div class="container">
+    <!-- Row 1 -->
+    <div class="row">
+      <img src="tissue.jpg" class="main-img" alt="Main 1">
+      <div class="sub-images">
+        <div class="product-card">
+          <img src="Rose petal tulip tissue pop up pack 3x1.jpg">
+          <p>Rose Petal Tulip Tissue Pop up Pack 3x1 Rs.780</p>
+        </div>
+        <div class="product-card">
+          <img src="Rose petal maxob Tissues Rolls.jpg">
+          <p>Rose Petal  Maxob Tissue Rolls Rs.450</p>
+        </div>
+        <div class="product-card">
+          <img src="Rose petal multi 150 face tissue.jpg">
+          <p>Rose Petal Multi 150 Face Tissue Rs.430</p>
+        </div>
+        <div class="product-card">
+          <img src="Rose petal party pack white.jpg">
+          <p>Rose Petal Party Pack White Rs.230</p>
+        </div>
+        <div class="product-card">
+          <img src="ok khicken roll 2ply x 2.jpg">
+          <p>Ok Khicken Roll 2ply Rs.750</p>
+        </div>
+        <div class="product-card">
+          <img src="Rose petal perfume tissue pack.jpg">
+          <p>Rose Petal Perfume Tissue Pack Rs.380</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row">
+      <img src="Toliet Supplies.jpg" class="main-img" alt="Main 2">
+      <div class="sub-images">
+        <div class="product-card">
+          <img src="Harpic toilet bowl cleaner original 250ml.jpg">
+          <p>Harpic Toilet Bowl Cleaner Orignal 250 ML Rs.199</p>
+        </div>
+        <div class="product-card">
+          <img src="domex tiolet blue cleaner 250ml.jpg">
+          <p>Domex Toilet Blue cleaner 250 ML Rs.180</p>
+        </div>
+        <div class="product-card">
+          <img src="Harpic bathroom cleaner flural 250ml.jpg">
+          <p>Harpic bathroom Cleaner Flural 250ML Rs.260</p>
+        </div>
+        <div class="product-card">
+          <img src="Finish  diluted phenyl 2.75 litre.jpg">
+          <p>Finish Diluted Phenyl 2.75 Litre Rs.370</p>
+        </div>
+        <div class="product-card">
+          <img src="Harpic toilet bowl cleaner original 500.jpg">
+          <p>Harpic Toilet Bowl Cleaner Original 500ML Rs.970</p>
+        </div>
+        <div class="product-card">
+          <img src="imported quality Lotta plastic (Blue).jpg">
+          <p>Imported Quality Lotta Plastic (blue) Rs.340</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+      <img src="Disinfactants.jpg" class="main-img" alt="Main 3">
+      <div class="sub-images">
+        <div class="product-card">
+          <img src="Glint glass window cleaner 500ml.jpg">
+          <p>Glient glass Window Cleaner 500ML Rs.190</p>
+        </div>
+        <div class="product-card">
+          <img src="Dettol multipurpose cleaner floral 1 litre.jpg">
+          <p>Dettol Multipurpose Cleaner Floral 1 Litre Rs.780</p>
+        </div>
+        <div class="product-card">
+          <img src="Fine Dreaming multi purpose cleaner floral 1 litr.jpg">
+          <p>Fine dreaming multipurpose Cleaner Floral1 Litre Rs.690</p>
+        </div>
+        <div class="product-card">
+          <img src="dettol mulipurpose cleaner 3L.jpg">
+          <p>Dettol multipurpose Cleaner 3L Rs.2340</p>
+        </div>
+        <div class="product-card">
+          <img src="Fine Dreaming Glasss ang Window Cleaning 500ml.jpg">
+          <p>Fine Dreaming Glass and Window Cleaning 500 Ml Rs.210</p>
+        </div>
+        <div class="product-card">
+          <img src="Metro professionals hand wash cool water 4.75L.jpg">
+          <p>Metro professional Hand wash Cool water 4.75L Rs.3400</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row">
+      <img src="shoe polish.jpg" class="main-img" alt="Main 4">
+      <div class="sub-images">
+        <div class="product-card">
+          <img src="ok black shoe wax 45ml.jpg">
+          <p>Ok Black shoe Wax 45Ml Rs.135</p>
+        </div>
+        <div class="product-card">
+          <img src="ok black shoe polish 75ml.jpg">
+          <p>Ok Black shoe Polish 75Ml Rs.225 </p>
+        </div>
+        <div class="product-card">
+          <img src="ok shoe polish liquid white 100ml.jpg">
+          <p>Ok shoe Polish Liquid White 100ml Rs.115</p>
+        </div>
+        <div class="product-card">
+          <img src="kiwi shoe polish black 20ml.jpg">
+          <p>Kiwi Shoe Polish Black 20Ml Rs.230</p>
+        </div>
+        <div class="product-card">
+          <img src="cherry blossam shoe shiner sponge.jpg">
+          <p>Cherry Blossam shoe Shiner Sponge Rs.640</p>
+        </div>
+        <div class="product-card">
+          <img src="kiwi shoe polish dark tan 45ml.jpg">
+          <p>Kiwi shoe Polish Dark tan 45Ml Rs.340</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 5 -->
+     <div class="row">
+      <img src="Bin and Buckets.jpg" class="main-img" alt="Main 3">
+      <div class="sub-images">
+        <div class="product-card">
+          <img src="Elegant tub 15Litre.jpg">
+          <p>Elegant Tub !5 Litre Rs.340</p>
+        </div>
+        <div class="product-card">
+          <img src="Elegant tub 78 Litres.jpg">
+          <p>Elegant Tub 78 Litre Rs.1380</p>
+        </div>
+        <div class="product-card">
+          <img src="import quality jharoo (broom) indoor Flower.jpg">
+          <p>Imported Quality jharoo(broom Indoor Flower) Rs.290</p>
+        </div>
+        <div class="product-card">
+          <img src="imported quality jharoo cane 450gm.jpg">
+          <p>Imported Quality Jharoo Cane 450mg Rs.340</p>
+        </div>
+        <div class="product-card">
+          <img src="imported quality brush clothes.jpg">
+          <p>Imported Quality Brush Clothes Rs.210</p>
+        </div>
+        <div class="product-card">
+          <img src="baba dustpan plastic.jpg">
+          <p>Baba Dustban Plastic Rs.250</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+
+    // Location fetch
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition);
+      } else {
+        alert("Geolocation is not supported by this browser.");
+      }
+    }
+
+    function showPosition(position) {
+      alert("Latitude: " + position.coords.latitude + 
+            "\nLongitude: " + position.coords.longitude);
+    }
+
+    let index = 0;
+    const slides = document.getElementById("slides");
+    const dots = document.querySelectorAll(".dot");
+    const totalSlides = dots.length;
+
+    function showSlide(i) {
+      index = i;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach(dot => dot.classList.remove("active"));
+      dots[index].classList.add("active");
+    }
+
+    function nextSlide() {
+      index = (index + 1) % totalSlides;
+      showSlide(index);
+    }
+
+    // Auto slide every 4s
+    setInterval(nextSlide, 4000);
+
+    function currentSlide(i) {
+      showSlide(i);
+    }
+  </script>
+</body>
+</html>

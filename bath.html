@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>50 Products Grid</title>
+  <style>
+    .soap{
+        display: flex;
+        width: 1200px;
+        height: 300px;
+    }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+ 
+    
+
+    /* Navbar container */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #333;
+      padding: 10px 20px;
+      color: white;
+    }
+
+    /* Left side - Hamburger */
+    .hamburger {
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* Search bar */
+    .search-container {
+      flex: 1;
+      margin: 0 20px;
+    }
+
+    .search-container input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 4px;
+      border: none;
+      font-size: 16px;
+    }
+
+    /* Location */
+    .location {
+      margin-right: 20px;
+      cursor: pointer;
+    }
+
+    /* Login button */
+    .login-btn {
+      background-color: #ff9800;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .login-btn:hover {
+      background-color: #e68900;
+    }
+
+    /* Sidebar menu */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -250px;
+      width: 250px;
+      height: 100%;
+      background: #222;
+      padding-top: 60px;
+      transition: 0.3s;
+      z-index: 1000;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .sidebar a:hover {
+      background: #575757;
+    }
+
+    .sidebar.active {
+      left: 0;
+    }
+
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ff9800;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+    }
+
+   
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      background: #bbb;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .dot.active {
+      background: #fff;
+    }
+  
+
+    /* h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    } */
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 150px); /* 5 columns */
+      grid-gap: 15px;
+      justify-content: center;
+    }
+
+    .product-grid img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover; /* cover effect */
+      border-radius: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .product-grid img:hover {
+      transform: scale(1.1); /* zoom effect on hover */
+    }
+    p{
+        color: gray;
+    }
+
+  </style>
+</head>
+<body>
+ <!-- Navbar -->
+  <div class="navbar">
+    <span class="hamburger" onclick="toggleSidebar()">☰</span>
+    <div class="logo">Harvest Haven</div>
+    <div class="search-container">
+      <input type="text" placeholder="Search for products...">
+    </div>
+
+    <div class="location" onclick="getLocation()">📍 Location</div>
+    
+    <button class="login-btn">Login</button>
+  </div>
+  
+
+    
+
+  <!-- Sidebar Menu -->
+  <div class="sidebar" id="sidebar">
+    <a href="index.html">Home</a>
+     <span class="close-btn" onclick="toggleSidebar()">❌</span>
+    <a href="Fruits and vegetables.html">Fruits and Vegetables</a>
+    <a href="commudites.html">Cooking Essential</a>
+    <a href="bath.html">Bath and Soap</a>
+    <a href="house.html">House Cleaning</a>
+    <a href="dairy.html">Dairy</a>
+  </div>
+
+  
+  
+  
+  <div class="bath"><img src="bath and soap.jpg" alt="bath & soap" class="soap"></div>
+  <h2>All Product are good and Customer Safisfaction</h2>
+  <div class="product-grid">
+    <!-- 50 Product Images -->
+    <div>
+        <img src="capri.jpg" alt="capri">
+            <p>Capri rs.120</p>
+        </img>
+    </div>
+    <div>
+        <img src="dettol x3col.jpg" alt="dettol 3x">
+            <p>dettol rs.480</p>
+        </img>
+    </div>
+    <div>
+        <img src="dettol.jpg" alt="dettol">
+            <p>Dettol rs.145</p>
+        </img>
+    </div>
+    <div>
+        <img src="dettolcool.jpg" alt="dettolcool">
+            <p>Dettol Cool Rs.160</p>
+        </img>
+    </div>
+    <div>
+        <img src="lifebouy green.jpg" alt="lifebouy green">
+            <p>LifeBouy Green rs.170</p>
+        </img>
+    </div>
+    <div>
+        <img src="lifebouy handwash.jpg" alt="lifebouy handwash">
+            <p>handwash rs.430</p>
+        </img>
+    </div>
+    <div>
+        <img src="lifebouy1.jpg" alt="lifebouy">
+            <p>Lifebouy rs.170</p>
+        </img>
+    </div>
+    <div>
+        <img src="lifebouy3.jpg" alt="lifebouy3x">
+            <p>Lifebouy3x rs.570</p>
+        </img>
+    </div>
+    <div>
+        <img src="lux handwash.jpg" alt="lux handwash">
+            <p>Lux handwash Rs.750</p>
+        </img>
+    </div>
+    <div>
+        <img src="lux.jpg" alt="lux">
+            <p>Lux Rs.170</p>
+        </img>
+    </div>
+    <div>
+        <img src="palmolive handwash,jpg.webp" alt="handwash">
+            <p>palmolive handwash Rs.540</p>
+        </img>
+    </div>
+    <div>
+        <img src="palmolive.jpg" alt="palmolive">
+            <p>palmolive Rs.140</p>
+        </img>
+    </div>
+    <div>
+        <img src="safeguard jumbo.jpg" alt="safeguard">
+            <p>safeguard jumbo Rs.570</p>
+        </img>
+    </div>
+    <div>
+        <img src="safeguard x3.jpg" alt="safeguard 3x">
+            <p>safeguard Rs.560</p>
+        </img>
+    </div>
+    <div>
+        <img src="safeguard.jpg" alt="safeguard1">
+            <p>safeguard Rs.170</p>
+        </img>
+    </div>
+    <div>
+        <img src="dove beauty cream bar.jpg" alt="dove beauty cream bar">
+            <p>Dove Beauty Cream Bar Rs.340</p>
+        </img>
+    </div>
+    <div>
+        <img src="dove pempering(shea butter).jpg" alt="dove pempering">
+            <p>Dove Pempering (shea butter) Rs.340</p>
+        </img>
+    </div>
+    <div>
+        <img src="dove pink(soft,smoth skin).jpg" alt="dove pink">
+            <p>Dove Pink (soft,smoth skin) Rs.340</p>
+        </img>
+    </div>
+    <div>
+        <img src="dove sensitive skin body wash.jpg" alt="dove sensitive">
+            <p>Dove sensitive skin Body wash Rs.340</p>
+        </img>
+    </div>
+    <div>
+        <img src="dove pink big.jpg" alt="dove big">
+            <p>Dove pink Big Rs.430</p>
+        </img>
+    </div>
+    <div>
+        <img src="dove refreshing big (cucumber & Green tea).jpg" alt="dove refreshing">
+            <p>Dove Refreshing Big(cucumber & Green tea) Rs.430</p>
+        </img>
+    </div>
+    <div>
+        <img src="capri handwash pink bottle.jpg" alt="capri pink">
+            <p>Capri Handwash pink Bottle Rs.760</p>
+        </img>
+    </div>
+    <div>
+        <img src="capri handwash pouch.jpg" alt="capri pouch">
+            <p>Capri Handwash pouch Rs.450</p>
+        </img>
+    </div>
+    <div>
+        <img src="cool & cool shower gel.jpg" alt="shower gel">
+            <p>Cool & Cool shower Gel Rs.650</p>
+        </img>
+    </div>
+    <div>
+        <img src="hand senitizer.jpg" alt="senitizer">
+            <p>Hand Sanitizer Rs.480</p>
+        </img>
+    </div>
+    <div>
+        <img src="Fine dreaming coconut Handwash 500ml.jpg" alt="handwash">
+            <p>Fine Dreaming Coconut Handwash 500ml Rs.540</p>
+        </img>
+    </div>
+    <div>
+        <img src="lifebouy handwash refil.jpg" alt="refil">
+            <p>Lifebouy Handwash Refill Rs.170</p>
+        </img>
+    </div>
+    <div>
+        <img src="palmolive natural big .jpg" alt="natural big">
+            <p>Palmolive Natural Big Rs170</p>
+        </img>
+    </div>
+    <div>
+        <img src="dettol skin care handwash pump.jpg" alt="skin care">
+            <p>Dettol skin Care Handwash Pump Rs.540</p>
+        </img>
+    </div>
+    <div>
+        <img src="dettol antiseptive liquid original 1kg.jpg" alt="Liquid">
+            <p>Dettol antiseptive Liquid Original 1kg Rs.2,340</p>
+        </img>
+    </div>
+
+  </div>
+  <script>
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+
+    // Location fetch
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition);
+      } else {
+        alert("Geolocation is not supported by this browser.");
+      }
+    }
+
+    function showPosition(position) {
+      alert("Latitude: " + position.coords.latitude + 
+            "\nLongitude: " + position.coords.longitude);
+    }
+
+    let index = 0;
+    const slides = document.getElementById("slides");
+    const dots = document.querySelectorAll(".dot");
+    const totalSlides = dots.length;
+
+    function showSlide(i) {
+      index = i;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach(dot => dot.classList.remove("active"));
+      dots[index].classList.add("active");
+    }
+
+    function nextSlide() {
+      index = (index + 1) % totalSlides;
+      showSlide(index);
+    }
+
+    // Auto slide every 4s
+    setInterval(nextSlide, 4000);
+
+    function currentSlide(i) {
+      showSlide(i);
+    }
+  </script>
+</body>
+</html>
